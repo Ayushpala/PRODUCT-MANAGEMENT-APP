@@ -1,0 +1,384 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Product Management</title>
+  </head>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: linear-gradient(to right, #eef2ff, #f8fafc);
+      font-family: "Segoe UI", sans-serif;
+    }
+
+    /* ===== Heading ===== */
+
+    caption {
+      margin: 30px 0;
+    }
+
+    caption h1 {
+      font-size: 45px;
+      color: #1e293b;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    /* ===== Table ===== */
+
+    table {
+      width: 92%;
+      margin: 40px auto;
+      background: #fff;
+      border-radius: 15px;
+      overflow: hidden;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+      border-collapse: collapse;
+    }
+
+    th {
+      background: #1e293b;
+      color: white;
+      padding: 18px;
+      font-size: 17px;
+      text-align: center;
+    }
+
+    td {
+      padding: 15px;
+      border-bottom: 1px solid #e5e7eb;
+      vertical-align: middle;
+    }
+
+    tr:hover {
+      background: #f8fafc;
+    }
+
+    /* ===== Product Images ===== */
+
+    td img {
+      width: 90px;
+      height: 90px;
+      object-fit: cover;
+      border-radius: 10px;
+      transition: 0.3s;
+      cursor: pointer;
+    }
+
+    td img:hover {
+      transform: scale(1.1);
+    }
+
+    /* ===== Buttons ===== */
+
+    button {
+      padding: 10px 22px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      color: white;
+      font-weight: 600;
+      transition: 0.3s;
+      margin: 0 5px;
+      font-weight: bold;
+      font-size: 15px;
+    }
+
+    button:hover {
+      transform: translateY(-3px);
+    }
+
+    /* Edit Button */
+
+    button {
+      background: #16a34a;
+    }
+
+    /* Delete Button */
+
+    .btn2 {
+      background: #ef4444;
+    }
+
+    /* ===== Form Container ===== */
+
+    .form-container {
+      width: 850px;
+      margin: 50px auto;
+      background: white;
+      padding: 35px;
+      border-radius: 15px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    }
+
+    /* ===== Inputs ===== */
+
+    input {
+      width: 100%;
+      padding: 14px 18px;
+      margin: 12px 0;
+      border: 2px solid #dbeafe;
+      border-radius: 10px;
+      outline: none;
+      font-size: 15px;
+      transition: 0.3s;
+      font-weight: bold;
+    }
+
+    input:focus {
+      border-color: #2563eb;
+      box-shadow: 0 0 10px rgba(37, 99, 235, 0.2);
+    }
+
+    /* ===== Add / Update Button ===== */
+
+    #btn {
+      background: linear-gradient(135deg, #2563eb, #4f46e5);
+      padding: 14px 30px;
+      font-size: 16px;
+      margin-top: 10px;
+    }
+
+    #btn:hover {
+      transform: translateY(-3px);
+    }
+
+    .Act {
+      width: 20%;
+    }
+  </style>
+  <body>
+    <!-- step-1 -->
+    <table>
+      <caption>
+        <h1>Product Management</h1>
+      </caption>
+
+      <thead>
+        <tr>
+          <th>Id</th>
+          <th>Image</th>
+          <th>Name</th>
+          <th>Description</th>
+          <th>Price</th>
+          <th>Category</th>
+          <th class="Act">Action</th>
+        </tr>
+      </thead>
+
+      <tbody id="productTable"></tbody>
+    </table>
+
+    <div class="form-container">
+      <input type="text" placeholder="Enter Name" id="name" />
+      <input type="text" placeholder="Enter Description" id="description" />
+      <input type="text" placeholder="Enter Price" id="price" />
+      <input type="text" placeholder="Enter Category" id="category" />
+      <input type="text" placeholder="Enter Image URL" id="image" />
+      <button id="btn" onclick="addProduct()">Add Product</button>
+    </div>
+
+    <script>
+      // object array - step-2
+      const products = [
+        {
+          id: 1,
+          name: "Wireless Headphones",
+          description:
+            "High-quality Bluetooth headphones with noise cancellation",
+          price: 2499,
+          category: "Electronics",
+          image:
+            "https://rukminim2.flixcart.com/image/1920/1920/xif0q/headphone/a/h/j/-original-imahgnf4dp5tfjhm.jpeg?q=90",
+        },
+        {
+          id: 2,
+          name: "Smart Watch",
+          description: "Fitness tracking smartwatch with heart rate monitoring",
+          price: 3999,
+          category: "Electronics",
+          image:
+            "https://rukminim1.flixcart.com/image/1920/1920/xif0q/smartwatch/l/l/f/-original-imahe8sqxggtvkhy.jpeg?q=90",
+        },
+        {
+          id: 3,
+          name: "Running Shoes",
+          description: "Lightweight and comfortable running shoes",
+          price: 1899,
+          category: "Footwear",
+          image:
+            "https://rukminim1.flixcart.com/image/1920/1920/xif0q/shoe/q/h/z/10-asgo1354-white-ice-blue-10-abros-white-ice-blue-original-imahbzpn7yqxypre.jpeg?q=90",
+        },
+        {
+          id: 4,
+          name: "Backpack",
+          description: "Durable backpack with multiple compartments",
+          price: 1299,
+          category: "Accessories",
+          image:
+            "https://rukminim1.flixcart.com/image/1920/1920/xif0q/backpack/r/q/m/-original-imahmfxrgfsjbzmu.jpeg?q=90",
+        },
+        {
+          id: 5,
+          name: "Coffee Mug",
+          description: "Stylish ceramic coffee mug",
+          price: 299,
+          category: "Home & Kitchen",
+          image:
+            "https://rukminim1.flixcart.com/image/1920/1920/xif0q/mug/k/h/m/insulated-coffee-mug-hot-and-cold-400-0-1-v4care-original-imahz6sskykths4g.jpeg?q=90",
+        },
+        {
+          id: 6,
+          name: "Adjustable Dumbbell Set",
+          description:
+            "Premium adjustable dumbbell set ideal for strength training and home workouts.",
+          price: 3499,
+          category: "Fitness Equipment",
+          image:
+            "https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?w=600",
+        },
+        {
+          id: 7,
+          name: "Yoga Mat",
+          description:
+            "Anti-slip yoga mat with extra cushioning for yoga, stretching, and exercise routines.",
+          price: 799,
+          category: "Fitness Accessories",
+          image:
+            "https://rukminim2.flixcart.com/image/1366/1366/xif0q/sport-mat/x/7/z/gym-workout-and-flooring-exercise-long-size-yoga-mat-for-men-original-imahbykyxfb7sdkq.jpeg?q=90",
+        },
+        {
+          id: 8,
+          name: "Protein Shaker Bottle",
+          description:
+            "Leak-proof shaker bottle with mixing ball for protein shakes and supplements.",
+          price: 399,
+          category: "Gym Accessories",
+          image:
+            "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSNftGC7mlBakK0KNN0oCiCKpfCRVQYzeUjfg&s",
+        },
+        {
+          id: 9,
+          name: "Resistance Bands Set",
+          description:
+            "Durable resistance bands for strength training, mobility exercises, and rehabilitation.",
+          price: 1199,
+          category: "Fitness Equipment",
+          image:
+            "https://m.media-amazon.com/images/I/31cyVJitAyL._SX300_SY300_QL70_FMwebp_.jpg",
+        },
+        {
+          id: 10,
+          name: "Gym Gloves",
+          description:
+            "Breathable gym gloves with wrist support for better grip and hand protection.",
+          price: 699,
+          category: "Gym Accessories",
+          image:
+            "https://images.unsplash.com/photo-1517836357463-d25dfeac3438?w=600",
+        },
+      ];
+
+      //step-3
+      const displayProducts = () => {
+        const productTable = document.getElementById("productTable");
+        productTable.innerHTML = "";
+
+        products.forEach((product) => {
+          productTable.innerHTML += `
+                  <tr>
+                    <td><b>${product.id}</b></td>
+                    <td><img src="${product.image}" alt="${product.name}"/></td>
+                    <td><b>${product.name}</b></td>
+                    <td><b>${product.description}</b></td>
+                    <td><b>${product.price}</b></td>
+                    <td><b>${product.category}</b></td>
+                    <td>
+                      <button onclick="editProduct(${product.id})">Edit</button>
+                      <button onclick="deleteProduct(${product.id})" class="btn2">Delete</button>
+                    </td>
+                  </tr>`;
+        });
+      };
+
+      let editID = "";
+
+      const addProduct = () => {
+        let name = document.getElementById("name").value;
+        let description = document.getElementById("description").value;
+        let price = document.getElementById("price").value;
+        let category = document.getElementById("category").value;
+        let image = document.getElementById("image").value;
+
+        if (editID) {
+          const product = products.find((p) => p.id == editID);
+
+          product.name = name;
+          product.description = description;
+          product.price = price;
+          product.category = category;
+          product.image = image;
+
+          editID = null;
+          alert("Product Updated Sucessfully");
+          displayProducts();
+          clarForm();
+        } else {
+          const newProduct = {
+            id: products.length + 1,
+            name,
+            description,
+            price: Number(price),
+            category,
+            image,
+          };
+
+          products.push(newProduct);
+        }
+
+        displayProducts();
+      };
+
+      const editProduct = (id) => {
+        const product = products.find((p) => p.id == id);
+
+        editID = product.id;
+
+        document.getElementById("name").value = product.name;
+        document.getElementById("description").value = product.description;
+        document.getElementById("price").value = product.price;
+        document.getElementById("category").value = product.category;
+        document.getElementById("image").value = product.image;
+        document.getElementById("btn").innerText = "Update Product";
+      };
+
+      const clarForm = () => {
+        document.getElementById("name").value = "";
+        document.getElementById("description").value = "";
+        document.getElementById("price").value = "";
+        document.getElementById("category").value = "";
+        document.getElementById("image").value = "";
+        document.getElementById("btn").innerText = "Add Product";
+      };
+
+      const deleteProduct = (id) => {
+        const index = products.findIndex((p) => p.id == id);
+
+        if(confirm("Are you sure? want to delete this product.!")){
+            products.splice(index, 1);
+            alert("Product deleted successfully.!");
+            displayProducts();
+        }
+      };
+
+      displayProducts();
+    </script>
+  </body>
+</html>
